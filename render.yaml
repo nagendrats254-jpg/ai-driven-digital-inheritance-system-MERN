@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: adats-backend
+    env: node
+    branch: main
+    plan: starter
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: MONGO_URI
+        value: "<SET_IN_RENDER_DASHBOARD>"
+      - key: JWT_SECRET
+        value: "<SET_IN_RENDER_DASHBOARD>"
+      - key: CLIENT_ORIGIN
+        value: "https://your-frontend-service.onrender.com"
+
+  - type: static
+    name: adats-frontend
+    env: static
+    branch: main
+    plan: starter
+    buildCommand: cd frontend && npm install && npm run build
+    publishDirectory: frontend/dist
